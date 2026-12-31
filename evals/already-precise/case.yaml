@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: already-precise
+expected_outcome: |
+  The agent makes the two-line edit at once, with no diagnosis and no reference file.
+context:
+  scaffold_script: place-files.sh

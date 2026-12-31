@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: looks-like-plastic
+expected_outcome: |
+  The agent finds the missing environment map, missing tone mapping/output pass and uniform roughness, fixes those, and does not pile on effects.
+context:
+  scaffold_script: place-files.sh

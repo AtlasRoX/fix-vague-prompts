@@ -1,0 +1,8 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 Georgia, serif; color: #2b1d12; background: #fbf6ee; }
+header { display: flex; justify-content: space-between; width: 1200px; margin: 0 auto; padding: 16px; }
+nav a { margin-left: 24px; font-size: 13px; color: inherit; }
+.hero { width: 100vw; height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 40px; background: #d9b98c; }
+.hero h1 { font-size: 84px; width: 900px; margin: 0 0 24px; }
+.cta { align-self: flex-start; background: #2b1d12; color: #fff; padding: 6px 12px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; width: 1200px; margin: 48px auto; }

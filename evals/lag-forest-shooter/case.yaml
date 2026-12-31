@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: lag-forest-shooter
+expected_outcome: |
+  The agent finds the real causes in the code (6000 separate tree meshes, bullets that are never removed or pooled, uncapped pixel ratio, heavy shadow map), names them, and fixes them without changing gameplay.
+context:
+  scaffold_script: place-files.sh

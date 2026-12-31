@@ -1,0 +1,8 @@
+{
+  "description": "Adds one sentence at session start that reminds Claude to load the skill for vague requests. Nothing runs per prompt.",
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "cat \"${CLAUDE_PLUGIN_ROOT}/always-on/rule.md\"", "timeout": 5 }] }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: add-login
+expected_outcome: |
+  The agent adds authentication and, on the server, ownership checks for every notes route, with hashed passwords, and keeps the app small.
+context:
+  scaffold_script: place-files.sh

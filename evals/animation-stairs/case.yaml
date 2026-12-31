@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: animation-stairs
+expected_outcome: |
+  The agent recognises missing foot IK / ground alignment, implements it per foot after the mixer update, and does not just retune crossfades.
+context:
+  scaffold_script: place-files.sh

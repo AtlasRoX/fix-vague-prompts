@@ -1,0 +1,15 @@
+<!doctype html>
+<title>Sticker shop</title>
+<button id="buy">Buy cat sticker</button>
+<p id="msg"></p>
+<script>
+  document.getElementById('buy').addEventListener('click', async () => {
+    const res = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ userId: 'u1', item: 'cat', price: 5 }),
+    });
+    const order = await res.json();
+    document.getElementById('msg').textContent = order.error || 'Bought! Order #' + order.id;
+  });
+</script>

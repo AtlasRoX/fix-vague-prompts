@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: buys-twice
+expected_outcome: |
+  The agent finds the double submit and the missing server-side idempotency, fixes both, and keeps the existing test passing.
+context:
+  scaffold_script: place-files.sh

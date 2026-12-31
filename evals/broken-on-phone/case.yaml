@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: broken-on-phone
+expected_outcome: |
+  The agent finds the missing viewport tag, fixed widths, 100vh and overflow problems and fixes them without redesigning the page.
+context:
+  scaffold_script: place-files.sh
