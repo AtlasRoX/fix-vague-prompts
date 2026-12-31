@@ -169,5 +169,5 @@ The most useful contribution is a sentence you typed again and again until you l
 [MIT](LICENSE)
 
 <p align="center">
-  <a href="https://github.com/AtlasRoX"><img src="assets/end-card.svg" width="100%" alt="Made by Ghost Cache. The same forest at the end of the day, with the Ghost Cache logo in the sky. &quot;say it your way&quot;. Your agent gets it the engineer way."></a>
+  <a href="https://github.com/AtlasRoX"><img src="assets/credits.svg" width="100%" alt="Made by Ghost Cache. The same forest at the end of the day, with the Ghost Cache logo in the sky. &quot;say it your way&quot;. Your agent gets it the engineer way."></a>
 </p>
