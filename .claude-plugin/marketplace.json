@@ -1,6 +1,6 @@
 {
   "name": "fix-vague-prompts",
-  "owner": { "name": "AtlasRoX" },
+  "owner": { "name": "GhostCache" },
   "plugins": [
     {
       "name": "fix-vague-prompts",

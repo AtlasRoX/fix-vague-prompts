@@ -1,7 +1,7 @@
 {
   "name": "fix-vague-prompts",
   "description": "Turns vague requests such as \"fix the lag\" or \"fix the animation\" into the exact technical fix, for games, websites, apps and backends.",
-  "author": { "name": "AtlasRoX" },
+  "author": { "name": "GhostCache", "url": "https://github.com/AtlasRoX" },
   "license": "MIT",
   "keywords": ["prompt", "vibe-coding", "gamedev", "threejs", "unity", "unreal", "godot", "debugging"]
 }
