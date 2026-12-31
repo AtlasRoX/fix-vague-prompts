@@ -129,7 +129,7 @@ Read `package.json` or `pubspec.yaml` first: fixes depend on the framework and i
 | "Cannot read properties of undefined" | **uncaught render error** | Fix the cause: the data is not there yet, so handle loading and empty. Then add an **error boundary** (`react-error-boundary`, Next `error.tsx`, Vue `onErrorCaptured`, Flutter `ErrorWidget.builder`). Without one, React removes the whole UI |
 | JS files return 404 or HTML after deploy | **wrong base path** | Vite: set `base` to the subfolder |
 | Home works, refresh on `/about` is a 404 | **missing SPA fallback** | Make the host rewrite unknown paths to `index.html` |
-| Undefined key or URL in production only | **missing environment variable** | Set it on the host and rebuild. Client code only sees `VITE_`, `NEXT_PUBLIC_` or `EXPO_PUBLIC_` names. Never put secrets in those |
+| Undefined key or URL in production only | **missing environment variable** | Tell the user which name to set on the host; they enter the value and redeploy. Client code only sees `VITE_`, `NEXT_PUBLIC_` or `EXPO_PUBLIC_` names. Never put secrets in those |
 
 **Done when:** the production build opens with no console errors, and a forced error shows a message with a retry button.
 
