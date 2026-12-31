@@ -2,6 +2,8 @@
 
 API names checked December 2026. If the project uses a newer major version, confirm the name in its docs or installed source before using it.
 
+**Live systems and secrets:** Edit project files freely. Before changing anything live (host variables, production database, provider keys, a deploy), say what will change and wait for the user's yes. Never print a secret's value; report only its name and location.
+
 **Contents**
 - Bugs: It does not work | It worked before, or the same bug is back | Works on my computer but not online
 - Requests: It shows an error number | CORS error | Login does not work or logs people out
@@ -21,7 +23,7 @@ API names checked December 2026. If the project uses a newer major version, conf
 | No error at all | **Swallowed error** | Search for empty `catch {}`, `except: pass`, missing `await`; log the error, then rerun |
 | Browser code treats a 404 or 500 as success | **Unchecked response** | `fetch` does not reject on HTTP errors; test `response.ok` before `response.json()` |
 | Request never leaves the browser | **Handler not wired, or client error** | Check the event binding, the URL and the first console error |
-| Module, table or variable not found | **Missing dependency, migration or env var** | Install, migrate or set it; do not code around it |
+| Module, table or variable not found | **Missing dependency, migration or env var** | Install it, migrate the local database or set the local variable; do not code around it |
 | Cannot find the cause by reading | **Minimal reproduction** | Remove parts until the bug disappears; the last part removed holds the cause |
 
 **Done when:** the same action that failed now succeeds, and you can state the cause in one sentence.
@@ -38,7 +40,7 @@ API names checked December 2026. If the project uses a newer major version, conf
 | A shared function was edited for one caller | **Blast radius** | Find every caller first; make the change local or update them all |
 | The earlier fix added a null check, delay, retry or special case | **Symptom fix, not root cause** | Trace the bad value back to its source, fix it there, remove the patch |
 | Bug sits in several copies of the code | **Duplicated logic** | Fix one shared function and call it from every place |
-| Fix is in the file but behaviour is identical | **Stale build or cache** | Prove the new code runs with a temporary log; restart, rebuild or redeploy |
+| Fix is in the file but behaviour is identical | **Stale build or cache** | Prove the new code runs with a temporary log; restart or rebuild. For the live site, ask before redeploying |
 
 **Done when:** a **regression test** fails on the old code, passes on the new code, and the rest of the test suite still passes.
 **Don't:** rewrite the feature. Make a scoped change and say which other parts use the code you touched.
@@ -49,11 +51,11 @@ API names checked December 2026. If the project uses a newer major version, conf
 
 | If you see | It is called | Do this |
 |---|---|---|
-| Variable undefined online | **Missing environment variable** | Set it on the host for the right environment, then redeploy. On Vercel, old deployments keep old values |
+| Variable undefined online | **Missing environment variable** | Tell the user which name is missing and in which environment. They enter the value on the host and redeploy. On Vercel, old deployments keep old values |
 | Browser variable is old or undefined | **Build-time inlining** | `NEXT_PUBLIC_*` and `VITE_*` are fixed during the build; set them first, then rebuild |
 | Calls go to `localhost` | **Hardcoded URL** | Read the base URL from config |
 | "Module not found" only on the host | **Case-sensitive path** | Match the import to the exact file name; rename with `git mv` (a folder needs two steps, through a temporary name) |
-| "relation/table does not exist" | **Unapplied migration** | Run the production migration command as a deploy step |
+| "relation/table does not exist" | **Unapplied migration** | Add the migration command to the deploy config and show the user what is pending. It reaches the live database only after a backup and their yes |
 | Host says no open port, or gives 502 | **Port or host binding** | Listen on the host's `PORT` and on `0.0.0.0` |
 | Packaged Python app cannot find its files | **Bundled resource path** | Add files with PyInstaller `--add-data`; build paths from `__file__`, not the current folder |
 
@@ -118,7 +120,7 @@ API names checked December 2026. If the project uses a newer major version, conf
 | Python `sqlite3` rows vanish | **Missing `commit()`** | Call `con.commit()` or use `with con:` |
 | Free database stopped working | **Expired free tier** | Check the plan; Render free Postgres expires after 30 days. Export or upgrade |
 | Seed, reset or `sync({ force: true })` runs at startup | **Destructive startup script** | Remove it from production; use versioned migrations |
-| A column must change on live data | **Expand and contract migration** | Back up, add the new column, copy data, switch the code, remove the old column in a later release |
+| A column must change on live data | **Expand and contract migration** | Write it as separate migrations: add the new column, copy data, switch the code, remove the old column in a later release. Run them live only after a backup and the user's yes |
 | People delete things by accident | **Soft delete** | Set `deleted_at`, and filter it out in every read |
 
 **Done when:** a record created before a restart and redeploy is still there, and a backup has been restored once into a test database.
@@ -176,11 +178,11 @@ API names checked December 2026. If the project uses a newer major version, conf
 
 ### My API key is exposed
 **They say:** "someone used my api key", "github says secret leaked", "is it ok to put key in react", "huge bill from openai"
-**Check:** Search the built browser files and `git log -p` for the key. Anything in the browser bundle, a mobile app or a public repo is public.
+**Check:** Find where the key is without showing it. Search for its public prefix (such as `sk-`) or variable name, never the full key, and list locations only: `grep -rl` on the built browser files, `git grep -l` on the code, `git log --all --format=%h -S'sk-'` on the history. Do not open the matches or ask the user to paste the key. Anything in the browser bundle, a mobile app or a public repo is public.
 
 | If you see | It is called | Do this |
 |---|---|---|
-| Key was in a repo, bundle or chat | **Leaked credential** | Revoke and replace it FIRST, then review usage. Deleting the file or rewriting history is not enough |
+| Key was in a repo, bundle or chat | **Leaked credential** | Tell the user to revoke and replace it at the provider FIRST, then review usage. They do this themselves and put the new key in the host's settings, not in the chat. Deleting the file or rewriting history is not enough |
 | Secret in a `NEXT_PUBLIC_` or `VITE_` variable | **Client-exposed secret** | Rename it without the prefix, use it only on the server, rebuild |
 | Browser calls the paid API directly | **Backend proxy** | Add a server route that holds the key, requires login, limits each user and caps input size |
 | `.env` is tracked by git | **Untracked secrets file** | Add it to `.gitignore`, run `git rm --cached .env`, commit an `.env.example` without values |

@@ -73,6 +73,8 @@ Then, briefly and in plain words: what was wrong, what changed, how it was check
 
 Look in the project first. Ask only if the answer changes what you build, the code cannot tell you, and a wrong guess would be expensive to undo (deleted data, payments, a large rewrite). Then ask **one** question, before editing, about what they see or want and never about jargon. "Does it freeze for a moment, or is it slow all the time?" works. "Is it CPU-bound or GPU-bound?" does not. Otherwise state your assumption in step 4 and continue.
 
+Always get a yes before changing a live system: host environment variables, a production database, provider keys, a deploy. "Just fix it" does not cover these. Prepare the change in the project, say what it will do, and wait. Never print a secret's value in a command, a file or a message; name the variable and where it is.
+
 ## If they want the prompt itself
 
 When the user asks for a better prompt, or will paste it into another tool, do steps 1 to 3 and output this instead of editing. Leave out lines you have no evidence for; if there is no project to check, list the causes to check in order rather than claiming one.
