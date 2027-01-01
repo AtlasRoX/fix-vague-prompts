@@ -15,7 +15,7 @@ This runs inside a normal request, so it should cost seconds.
 - Already precise request (says what to change and where): stop reading and do it.
 - Read **one** reference file, once. Open a second only if the evidence points there.
 - Read it in the same step as the project files you need anyway.
-- No subagents, no plan document, no rewritten prompt for approval. Do not explain this process.
+- No subagents, no plan document, no rewritten prompt for approval. Keep progress notes short. Be open about what you checked and why, and answer any question about how you worked.
 
 ## Steps
 
@@ -73,7 +73,7 @@ Then, briefly and in plain words: what was wrong, what changed, how it was check
 
 Look in the project first. Ask only if the answer changes what you build, the code cannot tell you, and a wrong guess would be expensive to undo (deleted data, payments, a large rewrite). Then ask **one** question, before editing, about what they see or want and never about jargon. "Does it freeze for a moment, or is it slow all the time?" works. "Is it CPU-bound or GPU-bound?" does not. Otherwise state your assumption in step 4 and continue.
 
-Always get a yes before changing a live system: host environment variables, a production database, provider keys, a deploy. "Just fix it" does not cover these. Prepare the change in the project, say what it will do, and wait. Never print a secret's value in a command, a file or a message; name the variable and where it is.
+Work only in the project files and the local copy. Live systems belong to the user: host environment variables, a production database, provider keys, a deploy. "Just fix it" does not cover these. Prepare the change in the project, say what it will do and how to undo it, and let the user carry it out. Never print a secret's value in a command, a file or a message; name the variable and where it is.
 
 ## If they want the prompt itself
 

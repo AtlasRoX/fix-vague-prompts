@@ -2,7 +2,7 @@
 
 API names checked December 2026. If the project uses a newer major version, confirm the name in its docs or installed source before using it.
 
-**Live systems and secrets:** Edit project files freely. Before changing anything live (host variables, production database, provider keys, a deploy), say what will change and wait for the user's yes. Never print a secret's value; report only its name and location.
+**Live systems and secrets:** Edit project files freely. Anything live (host variables, production database, provider keys, a deploy) is changed by the user, not by you: prepare it, say what it will do and how to undo it, and hand over the steps. Never print a secret's value; report only its name and location.
 
 **Contents**
 - Bugs: It does not work | It worked before, or the same bug is back | Works on my computer but not online
@@ -40,7 +40,7 @@ API names checked December 2026. If the project uses a newer major version, conf
 | A shared function was edited for one caller | **Blast radius** | Find every caller first; make the change local or update them all |
 | The earlier fix added a null check, delay, retry or special case | **Symptom fix, not root cause** | Trace the bad value back to its source, fix it there, remove the patch |
 | Bug sits in several copies of the code | **Duplicated logic** | Fix one shared function and call it from every place |
-| Fix is in the file but behaviour is identical | **Stale build or cache** | Prove the new code runs with a temporary log; restart or rebuild. For the live site, ask before redeploying |
+| Fix is in the file but behaviour is identical | **Stale build or cache** | Prove the new code runs with a temporary log; restart or rebuild. For the live site, tell the user a redeploy is needed |
 
 **Done when:** a **regression test** fails on the old code, passes on the new code, and the rest of the test suite still passes.
 **Don't:** rewrite the feature. Make a scoped change and say which other parts use the code you touched.
@@ -55,7 +55,7 @@ API names checked December 2026. If the project uses a newer major version, conf
 | Browser variable is old or undefined | **Build-time inlining** | `NEXT_PUBLIC_*` and `VITE_*` are fixed during the build; set them first, then rebuild |
 | Calls go to `localhost` | **Hardcoded URL** | Read the base URL from config |
 | "Module not found" only on the host | **Case-sensitive path** | Match the import to the exact file name; rename with `git mv` (a folder needs two steps, through a temporary name) |
-| "relation/table does not exist" | **Unapplied migration** | Add the migration command to the deploy config and show the user what is pending. It reaches the live database only after a backup and their yes |
+| "relation/table does not exist" | **Unapplied migration** | Add the migration command to the deploy config and show the user what is pending. The user runs it on the live database, after a backup |
 | Host says no open port, or gives 502 | **Port or host binding** | Listen on the host's `PORT` and on `0.0.0.0` |
 | Packaged Python app cannot find its files | **Bundled resource path** | Add files with PyInstaller `--add-data`; build paths from `__file__`, not the current folder |
 
@@ -120,7 +120,7 @@ API names checked December 2026. If the project uses a newer major version, conf
 | Python `sqlite3` rows vanish | **Missing `commit()`** | Call `con.commit()` or use `with con:` |
 | Free database stopped working | **Expired free tier** | Check the plan; Render free Postgres expires after 30 days. Export or upgrade |
 | Seed, reset or `sync({ force: true })` runs at startup | **Destructive startup script** | Remove it from production; use versioned migrations |
-| A column must change on live data | **Expand and contract migration** | Write it as separate migrations: add the new column, copy data, switch the code, remove the old column in a later release. Run them live only after a backup and the user's yes |
+| A column must change on live data | **Expand and contract migration** | Write it as separate migrations: add the new column, copy data, switch the code, remove the old column in a later release. The user runs them on the live database, after a backup |
 | People delete things by accident | **Soft delete** | Set `deleted_at`, and filter it out in every read |
 
 **Done when:** a record created before a restart and redeploy is still there, and a backup has been restored once into a test database.
